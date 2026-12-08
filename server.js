@@ -64,7 +64,7 @@ app.use((req, res) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`Portfolio running at http://localhost:${PORT}`);
     console.log('Press Ctrl+C to stop the server.');
   });
