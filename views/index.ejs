@@ -1,0 +1,169 @@
+<%- include('partials/header') %>
+<main id="main">
+  <section class="cover page-shell" id="top">
+    <div class="cover-left">
+      <div class="cover-kicker"><span class="online-pulse"></span> AVAILABLE FOR SELECTED OPPORTUNITIES</div>
+      <div class="cover-title-wrap">
+        <p class="cover-overline">MOHAMMAD UMAR FAIZ / 2026</p>
+        <h1>Application<br>Developer<span class="coral-period">.</span></h1>
+        <div class="cover-rule"></div>
+        <p class="cover-statement">I turn complex requirements into <span>useful software.</span></p>
+        <p class="cover-copy">Full-stack applications, mobile workflows, connected devices and data-rich dashboards — built from the field to the screen.</p>
+        <div class="cover-actions">
+          <a class="button button-light" href="#work">Explore selected work <span>↗</span></a>
+          <a class="cover-contact" href="mailto:mohammadumarfaiz777@gmail.com">Contact me <span>↗</span></a>
+        </div>
+      </div>
+      <div class="cover-bottom">
+        <div class="cover-tech-label">WORKING ACROSS THE STACK</div>
+        <div class="cover-tech-icons" aria-label="Core technologies">
+          <span class="cover-tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js"></span>
+          <span class="cover-tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter"></span>
+          <span class="cover-tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"></span>
+          <span class="cover-tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL"></span>
+          <span class="cover-tech-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP"></span>
+        </div>
+        <div class="cover-bottom-meta"><span>BHILAI, INDIA</span><span>GITHUB ↗</span></div>
+      </div>
+    </div>
+
+    <div class="cover-right">
+      <article class="intro-card">
+        <div class="intro-copy">
+          <span class="card-eyebrow">A LITTLE ABOUT MY WORK</span>
+          <h2>Software that connects <span>devices, data & people.</span></h2>
+          <p>Application developer at ABIS Foods and Proteins, building production systems and independent educational web experiences.</p>
+          <a class="dark-link" href="#about">More about me <b>↗</b></a>
+        </div>
+        <div class="intro-mark" aria-hidden="true">
+          <div class="mark-ring"><span>UF</span></div>
+          <i class="mark-block mark-coral"></i><i class="mark-block mark-green"></i><i class="mark-block mark-yellow"></i>
+          <span class="mark-caption">BUILD / CONNECT / DELIVER</span>
+        </div>
+      </article>
+
+      <div class="cover-right-lower">
+        <section class="mini-work-panel">
+          <div class="panel-heading"><span class="card-eyebrow">SELECTED WORK</span><a href="#work">VIEW ALL ↗</a></div>
+          <div class="mini-work-grid">
+            <a class="mini-work-card" href="/projects/bag-weight-monitoring"><span class="mini-work-art art-bag"><i>BW</i><b>01</b></span><span class="mini-work-name">Bag Weight Monitoring</span><small>BLUETOOTH · ANALYTICS</small></a>
+            <a class="mini-work-card" href="/projects/hatchery-environment-monitoring"><span class="mini-work-art art-hatchery"><i>HM</i><b>02</b></span><span class="mini-work-name">Hatchery Monitoring</span><small>PYTHON · RS-485</small></a>
+            <a class="mini-work-card" href="/projects/the-world-of-birds"><span class="mini-work-art art-birds"><i>WB</i><b>03</b></span><span class="mini-work-name">The World of Birds</span><small>EDUCATIONAL WEB</small></a>
+          </div>
+        </section>
+        <aside class="discipline-panel">
+          <span class="card-eyebrow">WHAT I BUILD</span>
+          <div class="discipline-row"><span class="discipline-symbol symbol-coral">⌘</span><div><strong>Application engineering</strong><small>Mobile apps · APIs · databases</small></div></div>
+          <div class="discipline-row"><span class="discipline-symbol symbol-green">⌁</span><div><strong>IoT & device integration</strong><small>Bluetooth · Modbus · RS-485</small></div></div>
+          <div class="discipline-row"><span class="discipline-symbol symbol-yellow">▦</span><div><strong>Data & web experiences</strong><small>Dashboards · analytics · learning sites</small></div></div>
+        </aside>
+      </div>
+      <div class="cover-footnote"><span>PORTFOLIO / 2026</span><span>APPLICATIONS · SYSTEMS · WEB PRODUCTS</span></div>
+    </div>
+  </section>
+
+  <section class="metrics-strip page-shell" aria-label="Portfolio at a glance">
+    <div class="metric"><strong>04</strong><span>Production systems</span></div>
+    <div class="metric"><strong>05</strong><span>Educational websites</span></div>
+    <div class="metric"><strong>1<span>+</span></strong><span>Year of professional experience</span></div>
+    <div class="metric metric-note"><span class="metric-star">✳</span><p>Practical software.<br><b>Real-world outcomes.</b></p></div>
+  </section>
+
+  <section class="work-section section-space" id="work">
+    <div class="page-shell">
+      <div class="section-heading work-heading">
+        <div><p class="section-index">01 / SELECTED WORK</p><h2>Projects with a <span>purpose.</span></h2></div>
+        <p class="section-intro">Production software built for operational teams, alongside independent educational websites created to make complex subjects easier to explore.</p>
+      </div>
+      <div class="work-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter projects">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All projects <span>09</span></button>
+          <button class="filter-button" type="button" data-filter="professional" aria-pressed="false">Professional <span>04</span></button>
+          <button class="filter-button" type="button" data-filter="education" aria-pressed="false">Educational web <span>05</span></button>
+        </div>
+        <span class="toolbar-note">SELECT A PROJECT TO EXPLORE ↗</span>
+      </div>
+      <div class="project-grid" id="project-grid">
+        <% projects.forEach((project, index) => { %>
+          <article class="project-card" data-category="<%= project.category %>">
+            <a class="project-image-link" href="/projects/<%= project.slug %>" aria-label="View <%= project.title %> case study">
+              <div class="project-image-wrap <%= project.category === 'professional' ? 'image-operational' : '' %>">
+                <img src="<%= project.image %>" alt="<%= project.imageAlt %>" loading="<%= index < 3 ? 'eager' : 'lazy' %>">
+
+              </div>
+            </a>
+            <div class="project-card-body">
+              <div class="project-meta"><span><%= project.category === 'professional' ? 'PROFESSIONAL SYSTEM' : 'INDEPENDENT WEB PROJECT' %></span><span><%= project.year %></span></div>
+              <h3><a href="/projects/<%= project.slug %>"><%= project.title %></a></h3>
+              <p><%= project.summary %></p>
+              <div class="project-card-bottom"><a class="text-link" href="/projects/<%= project.slug %>">Explore project <span>↗</span></a><% if (project.liveUrl) { %><a class="live-link" href="<%= project.liveUrl %>" target="_blank" rel="noreferrer">Live website ↗</a><% } else { %><span class="private-label">PRIVATE SYSTEM</span><% } %></div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+      <p class="filter-empty" id="filter-empty" hidden>No projects match this filter.</p>
+    </div>
+  </section>
+
+  <section class="services-section section-space" id="services">
+    <div class="page-shell">
+      <div class="section-heading"><div><p class="section-index">02 / CAPABILITIES</p><h2>From hardware to <span>human experience.</span></h2></div><p class="section-intro">I work across the layers needed to make a system useful — from device communication and application logic to reporting and the interface.</p></div>
+      <div class="services-grid">
+        <article class="service-card"><span class="service-num">01</span><div class="service-icon service-coral"><svg class="portfolio-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-code"></use></svg></div><h3>Application development</h3><p>Flutter and React Native apps, backend services, API design, data models and business workflows.</p><span class="service-caption">MOBILE / BACKEND / API</span></article>
+        <article class="service-card"><span class="service-num">02</span><div class="service-icon service-green"><svg class="portfolio-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-iot"></use></svg></div><h3>IoT & device integration</h3><p>Bluetooth weighing, RS-485 sensor telemetry, Modbus RTU communication and automation logic.</p><span class="service-caption">BLUETOOTH / MODBUS / RS-485</span></article>
+        <article class="service-card"><span class="service-num">03</span><div class="service-icon service-yellow"><svg class="portfolio-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chart"></use></svg></div><h3>Dashboards & analytics</h3><p>Operational dashboards, visual reporting, data filtering, exception monitoring and exports.</p><span class="service-caption">ECHARTS / CHARTS / REPORTING</span></article>
+        <article class="service-card"><span class="service-num">04</span><div class="service-icon service-dark"><svg class="portfolio-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-book"></use></svg></div><h3>Educational web products</h3><p>Structured catalogues, searchable learning libraries, content systems and responsive interfaces.</p><span class="service-caption">NODE.JS / EXPRESS / WEB</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section section-space" id="about">
+    <div class="page-shell about-layout">
+      <div class="about-heading"><p class="section-index">03 / ABOUT</p><h2>Curious by nature.<br><span>Practical by design.</span></h2><div class="about-stamp"><span>UF</span><small>DEVELOPER<br>PORTFOLIO</small></div></div>
+      <div class="about-content">
+        <p class="about-lead">I’m an application developer who enjoys working at the point where software meets the real world — a scale on a production floor, a sensor in a hatchery, a mobile workflow in the field, or a knowledge platform on the open web.</p>
+        <p>At ABIS Foods and Proteins, I have developed systems spanning Bluetooth-enabled weighing, poultry grading, hatchery sensor monitoring and environmental controller workflows. My work connects Flutter applications, Python and PHP services, SQL databases, device communication and web dashboards.</p>
+        <p>Alongside professional systems, I independently build educational websites that organise large subjects into searchable, structured learning experiences. AI-assisted tools support my development process; I focus on the requirements, implementation, integration, troubleshooting and finished product.</p>
+        <div class="about-signature"><span class="signature-rule"></span><span>Build carefully. Make it useful.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack-section section-space" id="stack">
+    <div class="page-shell stack-layout">
+      <div class="stack-intro-wrap"><p class="section-index">04 / TECHNOLOGY</p><h2>Tools I use to <span>make things work.</span></h2><p class="stack-intro">A practical toolkit across application development, web engineering, mobile, databases, data visualisation and device integration.</p><div class="stack-proof"><span class="stack-proof-mark">UF</span><span>Selected technologies<br><strong>Used across delivered projects</strong></span></div></div>
+      <div class="stack-groups">
+        <% const techGroups = [
+          { title: 'Languages & runtime', items: [
+            { name: 'Python', icon: 'python/python-original.svg' }, { name: 'JavaScript', icon: 'javascript/javascript-original.svg' }, { name: 'TypeScript', icon: 'typescript/typescript-original.svg' }, { name: 'PHP', icon: 'php/php-original.svg' }, { name: 'Dart', icon: 'dart/dart-original.svg' }, { name: 'Node.js', icon: 'nodejs/nodejs-original.svg' }
+          ]},
+          { title: 'Frameworks & mobile', items: [
+            { name: 'Flutter', icon: 'flutter/flutter-original.svg' }, { name: 'React Native', icon: 'react/react-original.svg' }, { name: 'Express', icon: 'express/express-original.svg' }, { name: 'Flask', icon: 'flask/flask-original.svg' }
+          ]},
+          { title: 'Databases & visualisation', items: [
+            { name: 'MySQL', icon: 'mysql/mysql-original.svg' }, { name: 'SQLite', icon: 'sqlite/sqlite-original.svg' }, { name: 'SQL', fallback: 'DB' }, { name: 'ECharts', fallback: 'EC' }, { name: 'Chart.js', icon: 'chartjs/chartjs-original.svg' }
+          ]},
+          { title: 'Web & delivery', items: [
+            { name: 'HTML5', icon: 'html5/html5-original.svg' }, { name: 'CSS3', icon: 'css3/css3-original.svg' }, { name: 'Git', icon: 'git/git-original.svg' }, { name: 'GitHub', icon: 'github/github-original.svg' }, { name: 'Vercel', icon: 'vercel/vercel-original.svg' }, { name: 'Postman', icon: 'postman/postman-original.svg' }
+          ]},
+          { title: 'IoT & device integration', items: [
+            { name: 'Modbus RTU', iconKey: 'modbus' }, { name: 'RS-485', iconKey: 'rs485' }, { name: 'Bluetooth SPP', iconKey: 'bluetooth' }, { name: 'HC-05', iconKey: 'hc05' }
+          ]}
+        ]; %>
+        <% techGroups.forEach((group, groupIndex) => { %><div class="stack-group"><h3><span><%= String(groupIndex + 1).padStart(2, '0') %></span><%= group.title %></h3><div class="tech-grid"><% group.items.forEach((tech) => { %><div class="tech-item <%= tech.iconKey ? 'tech-item-device' : '' %>"><span class="tech-logo"><% if (tech.icon) { %><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/<%= tech.icon %>" alt="" loading="lazy" decoding="async"><span class="tech-fallback" hidden><%= tech.name.slice(0, 2).toUpperCase() %></span><% } else if (tech.iconKey) { %><svg class="tech-device-icon tech-device-<%= tech.iconKey %>" viewBox="0 0 24 24" role="img" aria-label="<%= tech.name %> icon"><use href="#icon-<%= tech.iconKey %>"></use></svg><% } else { %><span class="tech-fallback"><%= tech.fallback %></span><% } %></span><span class="tech-name"><%= tech.name %></span></div><% }) %></div></div><% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="career-section section-space" id="experience">
+    <div class="page-shell career-layout"><div class="career-heading"><p class="section-index">05 / EXPERIENCE & EDUCATION</p><h2>Learning through <span>building.</span></h2></div><div class="career-list">
+      <article class="career-item"><div class="career-date">2025 — PRESENT</div><div><h3>Application Developer</h3><p class="career-place">ABIS Foods and Proteins Pvt. Ltd.</p><p>Developing production IoT systems, mobile capture workflows, dashboards, analytics and reporting applications.</p></div><span class="career-index">01</span></article>
+      <article class="career-item"><div class="career-date">EXPECTED 2028</div><div><h3>Master of Computer Applications (MCA)</h3><p class="career-place">Lovely Professional University</p><p>Postgraduate study in computer applications.</p></div><span class="career-index">02</span></article>
+      <article class="career-item"><div class="career-date">GRADUATED · 75%</div><div><h3>Bachelor of Computer Applications (BCA)</h3><p class="career-place">Durg University</p><p>Undergraduate foundation in computer applications.</p></div><span class="career-index">03</span></article>
+      <article class="career-item"><div class="career-date">AUGUST 2026</div><div><h3>Google AI Professional Certificate</h3><p class="career-place">Google · Coursera</p><p>Eight-course professional certificate.</p></div><span class="career-index">04</span></article>
+    </div></div>
+  </section>
+
+  <section class="contact-section" id="contact"><div class="page-shell contact-layout"><div><p class="section-index section-index-light">06 / CONTACT</p><h2>Have a good problem?<br><span>Let’s build the solution.</span></h2><p class="contact-copy">Open to conversations about application development, IoT integrations, mobile workflows, operational dashboards and data-driven web products.</p></div><div class="contact-card"><span class="contact-card-label">START A CONVERSATION</span><a class="contact-email" href="mailto:mohammadumarfaiz777@gmail.com">mohammadumarfaiz777@gmail.com <span>↗</span></a><div class="contact-separator"></div><div class="contact-links"><a href="https://www.linkedin.com/in/mohammad-umar-faiz-002512428" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/fiyshem" target="_blank" rel="noreferrer">GitHub ↗</a></div><div class="contact-location"><span class="status-dot"></span> India · Open to professional conversations</div></div></div></section>
+</main>
+<%- include('partials/footer') %>

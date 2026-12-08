@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<main id="main" class="project-detail-page">
+  <section class="detail-hero page-shell">
+    <a class="back-link" href="/#work">← Back to selected work</a>
+    <div class="detail-hero-grid">
+      <div class="detail-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> <%= project.eyebrow %></p>
+        <h1><%= project.title %><span class="title-period">.</span></h1>
+        <p class="detail-summary"><%= project.summary %></p>
+        <div class="detail-meta"><span><%= project.role %></span><span><%= project.year %></span></div>
+        <div class="detail-actions">
+          <% if (project.liveUrl) { %><a class="button button-primary" href="<%= project.liveUrl %>" target="_blank" rel="noreferrer">Open live website ↗</a><% } %>
+          <% if (project.repoUrl) { %><a class="button button-outline" href="<%= project.repoUrl %>" target="_blank" rel="noreferrer">View source on GitHub ↗</a><% } %>
+          <% if (!project.liveUrl) { %><span class="private-label detail-private">Internal professional project</span><% } %>
+        </div>
+      </div>
+      <div class="detail-image-wrap <%= project.category === 'professional' ? 'image-operational' : '' %>">
+        <img src="<%= project.image %>" alt="<%= project.imageAlt %>">
+
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-content-section">
+    <div class="page-shell detail-content-grid">
+      <aside class="detail-aside"><span class="aside-kicker">PROJECT NOTES</span><div class="aside-line"></div><span class="aside-category"><%= project.categoryLabel %></span><span class="aside-period"><%= project.year %></span></aside>
+      <div class="detail-main-content">
+        <div class="detail-block"><p class="eyebrow">01 / OVERVIEW</p><h2>What it is</h2><p><%= project.overview %></p></div>
+        <div class="detail-block split-detail"><div><p class="eyebrow">02 / THE CHALLENGE</p><h2>Why it matters</h2></div><p><%= project.challenge %></p></div>
+        <div class="detail-block split-detail"><div><p class="eyebrow">03 / APPROACH</p><h2>How it was built</h2></div><p><%= project.approach %></p></div>
+        <div class="detail-block"><p class="eyebrow">04 / CAPABILITIES</p><h2>What it includes</h2><div class="feature-list"><% project.features.forEach((feature, index) => { %><div class="feature-row"><span><%= String(index + 1).padStart(2, '0') %></span><p><%= feature %></p><b aria-hidden="true">↗</b></div><% }) %></div></div>
+        <div class="detail-block"><p class="eyebrow">05 / TECHNOLOGY</p><h2>Tools & technologies</h2><div class="detail-tech-grid"><% const techIconMap = { 'Node.js': 'nodejs/nodejs-original.svg', 'Express': 'express/express-original.svg', 'Flutter': 'flutter/flutter-original.svg', 'Dart': 'dart/dart-original.svg', 'Python': 'python/python-original.svg', 'PHP': 'php/php-original.svg', 'MySQL': 'mysql/mysql-original.svg', 'SQLite': 'sqlite/sqlite-original.svg', 'JavaScript': 'javascript/javascript-original.svg', 'TypeScript': 'typescript/typescript-original.svg', 'React Native': 'react/react-original.svg', 'HTML': 'html5/html5-original.svg', 'CSS': 'css3/css3-original.svg', 'GitHub': 'github/github-original.svg' }; const techSymbolMap = { 'Modbus RTU': 'modbus', 'RS-485': 'rs485', 'Bluetooth SPP': 'bluetooth', 'Bluetooth HC-05': 'hc05', 'HC-05 Bluetooth': 'hc05', 'PyModbus': 'modbus' }; project.stack.forEach((item) => { const iconPath = techIconMap[item]; const iconKey = techSymbolMap[item]; %><span class="detail-tech-chip"><span class="detail-tech-mark"><% if (iconPath) { %><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/<%= iconPath %>" alt="" loading="lazy"><% } else if (iconKey) { %><svg class="tech-device-icon" viewBox="0 0 24 24" role="img" aria-label="<%= item %> icon"><use href="#icon-<%= iconKey %>"></use></svg><% } else { %><%= item.split(/\s|-/)[0].slice(0, 2).toUpperCase() %><% } %></span><%= item %></span><% }) %></div></div>
+        <div class="project-note"><span>NOTE</span><p><%= project.note %></p></div>
+        <% if (project.gallery && project.gallery.length) { %>
+          <div class="detail-gallery">
+            <p class="eyebrow"><%= project.galleryTitle || 'INSIDE THE PROJECT' %></p>
+            <div class="detail-gallery-grid">
+              <% project.gallery.forEach((image, index) => { %>
+                <figure class="detail-gallery-item">
+                  <span class="gallery-screen-label"><%= image.label || `PROJECT SCREEN / ${String(index + 1).padStart(2, '0')}` %></span>
+                  <img src="<%= image.image %>" alt="<%= image.alt %>" loading="lazy">
+                  <figcaption><%= image.caption || image.alt %></figcaption>
+                </figure>
+              <% }) %>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-section page-shell">
+    <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> KEEP EXPLORING</p><h2>More selected <em>work.</em></h2></div><a class="text-link" href="/#work">All projects ↗</a></div>
+    <div class="related-grid"><% related.forEach((item) => { %><a class="related-card" href="/projects/<%= item.slug %>"><span><%= item.categoryLabel %></span><strong><%= item.title %></strong><b aria-hidden="true">↗</b></a><% }) %></div>
+  </section>
+</main>
+<%- include('partials/footer') %>
