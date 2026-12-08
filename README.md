@@ -121,6 +121,7 @@ In Vercel, import `fiyshem/umar-faiz-portfolio`. Keep automatic Express detectio
 ## Latest visual update
 
 - Enlarged typography across navigation, cover, project cards, technology, detail pages and contact sections.
+- Rebalanced the desktop cover so the graphite introduction panel, actions, technology icons and bottom meta fit together cleanly; added a tighter layout for shorter desktop windows without changing the phone/tablet stacking rules.
 - Increased brand-logo, discipline, service and technology icon sizes.
 - Added self-contained SVG icons for Modbus RTU, RS-485, Bluetooth SPP and HC-05.
 - Replaced the intentionally blurred bag-weight and poultry-grading previews with the original clear dashboard screenshots supplied in the project bundle.

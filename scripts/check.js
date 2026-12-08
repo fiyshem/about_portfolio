@@ -65,6 +65,11 @@ for (const term of ['Modbus RTU', 'RS-485', 'Bluetooth SPP', 'HC-05']) {
 if (indexTemplate.includes('Operational figures concealed for privacy')) problems.push('Portfolio still contains an old blurred-dashboard privacy overlay label.');
 if (!css.includes('object-fit: contain') || !css.includes('filter: none !important')) problems.push('Project screenshots are not configured to stay fully visible and sharp.');
 
+// Desktop cover balance: protect the full left-panel composition at common laptop sizes.
+for (const token of ['@media (min-width: 981px)', 'grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr)', 'font-size: clamp(58px, 4.65vw, 76px)', '@media (min-width: 981px) and (max-height: 760px)']) {
+  if (!css.includes(token)) problems.push(`Missing desktop cover refinement: ${token}`);
+}
+
 // Responsive coverage for phone, tablet, laptop and landscape layouts.
 for (const breakpoint of ['max-width: 1120px', 'max-width: 980px', 'max-width: 860px', 'max-width: 620px', 'max-width: 390px']) {
   if (!css.includes(`@media (${breakpoint})`)) problems.push(`Missing responsive breakpoint: ${breakpoint}`);
