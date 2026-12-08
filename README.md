@@ -126,3 +126,8 @@ In Vercel, import `fiyshem/umar-faiz-portfolio`. Keep automatic Express detectio
 - Added self-contained SVG icons for Modbus RTU, RS-485, Bluetooth SPP and HC-05.
 - Replaced the intentionally blurred bag-weight and poultry-grading previews with the original clear dashboard screenshots supplied in the project bundle.
 - Removed image overlay labels/arrows and use `object-fit: contain` so visitors can inspect the full dashboard screenshots.
+
+
+### Project screenshot galleries (1.3.2)
+
+Project gallery images keep their intrinsic aspect ratio. Landscape website captures span the available content width, while portrait mobile-app captures stay centred at a readable maximum width.

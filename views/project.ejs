@@ -34,11 +34,11 @@
         <% if (project.gallery && project.gallery.length) { %>
           <div class="detail-gallery">
             <p class="eyebrow"><%= project.galleryTitle || 'INSIDE THE PROJECT' %></p>
-            <div class="detail-gallery-grid">
+            <div class="detail-gallery-grid <%= project.gallery.length === 1 ? 'detail-gallery-grid--single' : '' %>">
               <% project.gallery.forEach((image, index) => { %>
                 <figure class="detail-gallery-item">
                   <span class="gallery-screen-label"><%= image.label || `PROJECT SCREEN / ${String(index + 1).padStart(2, '0')}` %></span>
-                  <img src="<%= image.image %>" alt="<%= image.alt %>" loading="lazy">
+                  <img class="gallery-image gallery-image--<%= image.orientation || 'auto' %>" src="<%= image.image %>" alt="<%= image.alt %>" loading="lazy" decoding="async">
                   <figcaption><%= image.caption || image.alt %></figcaption>
                 </figure>
               <% }) %>

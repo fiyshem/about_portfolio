@@ -12,8 +12,8 @@ const projects = [
     imageAlt: 'Clear screenshot of the poultry grading operations dashboard showing filters and performance summary',
     galleryTitle: 'MOBILE APP INTERFACE · BIRD GRADING',
     gallery: [
-      { image: '/images/bird-grading-app-weight-capture.jpeg', label: 'MOBILE APP / WEIGHT CAPTURE', alt: 'Bird Grading mobile app showing the live weight capture screen, bird type selection, standard body weight and grading controls' },
-      { image: '/images/bird-grading-app-setup.jpeg', label: 'MOBILE APP / FARM & FLOCK SETUP', alt: 'Bird Grading mobile app showing farm and shed selection, bird age, bird type, flock details and egg weight setup' }
+      { image: '/images/bird-grading-app-weight-capture.jpeg', orientation: 'portrait', label: 'MOBILE APP / WEIGHT CAPTURE', alt: 'Bird Grading mobile app showing the live weight capture screen, bird type selection, standard body weight and grading controls' },
+      { image: '/images/bird-grading-app-setup.jpeg', orientation: 'portrait', label: 'MOBILE APP / FARM & FLOCK SETUP', alt: 'Bird Grading mobile app showing farm and shed selection, bird age, bird type, flock details and egg weight setup' }
     ],
     summary: 'A connected poultry operations workflow combining Bluetooth field capture, farm and shed records, grading analytics and reporting.',
     role: 'Application Developer · ABIS Foods and Proteins',
@@ -42,8 +42,8 @@ const projects = [
     imageAlt: 'Clear screenshot of the bag weighing dashboard showing filters, performance cards and analytics charts',
     galleryTitle: 'MOBILE APP INTERFACE · BAG WEIGHING',
     gallery: [
-      { image: '/images/bag-weight-app-dashboard.jpeg', label: 'MOBILE APP / OPERATIONS DASHBOARD', alt: 'Bag Weighing mobile app dashboard showing total bags, average weight, average deviation, R1 to R5 category distribution and recent activity' },
-      { image: '/images/bag-weight-app-weighing.jpeg', label: 'MOBILE APP / LIVE WEIGHING', alt: 'Bag Weighing mobile app showing live scale weight, HC-05 connection, bag details and automatic or manual measurement settings' }
+      { image: '/images/bag-weight-app-dashboard.jpeg', orientation: 'portrait', label: 'MOBILE APP / OPERATIONS DASHBOARD', alt: 'Bag Weighing mobile app dashboard showing total bags, average weight, average deviation, R1 to R5 category distribution and recent activity' },
+      { image: '/images/bag-weight-app-weighing.jpeg', orientation: 'portrait', label: 'MOBILE APP / LIVE WEIGHING', alt: 'Bag Weighing mobile app showing live scale weight, HC-05 connection, bag details and automatic or manual measurement settings' }
     ],
     summary: 'A Bluetooth-enabled bag weighing application with automated R1–R5 grading, offline records, synchronisation and plant-level analytics.',
     role: 'Application Developer · ABIS Foods and Proteins',
@@ -122,7 +122,7 @@ const projects = [
     year: '2026',
     image: '/images/mountain-atlas.webp',
     imageAlt: 'Mountain Atlas homepage with a mountain landscape and editorial learning layout',
-    gallery: [{ image: '/images/mountain-detail.webp', alt: 'A regional atlas article page about the Appalachian Mountains, with a landscape image and structured field notes' }],
+    gallery: [{ image: '/images/mountain-detail.webp', orientation: 'landscape', alt: 'A regional atlas article page about the Appalachian Mountains, with a landscape image and structured field notes' }],
     summary: 'A multi-page learning atlas connecting mountain geography, earth science, ecology, wildlife and regional mountain systems.',
     role: 'Independent educational web project',
     liveUrl: 'https://mountains-of-the-world-atlas.vercel.app',

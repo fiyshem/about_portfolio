@@ -305,7 +305,7 @@ button { font: inherit; }
 .detail-gallery { margin-top: 45px; }
 .detail-gallery > .eyebrow { color: var(--green-dark); }
 .detail-gallery figure { margin: 18px 0 0; padding: 10px; background: #fff; border: 1px solid var(--line); }
-.detail-gallery figure img { width: 100%; max-height: 680px; object-fit: contain; background: #222; }
+.detail-gallery figure img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; background: transparent; }
 .detail-gallery figcaption { padding: 10px 5px 2px; color: #777; font-size: 10px; }
 .related-section { padding-block: 45px 0; border-top: 1px solid #d9d9d6; }
 .related-section .section-heading { margin-bottom: 23px; }
@@ -581,6 +581,8 @@ body { font-size: 17px; }
   align-items: start;
   margin-top: 18px;
 }
+/* A lone desktop/site screenshot should use the whole article column. */
+.detail-gallery-grid--single { grid-template-columns: minmax(0, 1fr); }
 .detail-gallery-item {
   min-width: 0;
   margin: 0 !important;
@@ -595,15 +597,28 @@ body { font-size: 17px; }
   font: 700 10px/1.4 var(--font-mono);
   letter-spacing: .11em;
 }
+/* Never force a fixed-height frame: it creates large black bands around wide screenshots. */
 .detail-gallery-item img {
   display: block;
   width: 100%;
-  height: 720px;
-  max-height: min(72vw, 720px) !important;
+  height: auto !important;
+  max-height: none !important;
   object-fit: contain !important;
   object-position: center top;
-  background: #101014 !important;
+  background: transparent !important;
   border: 1px solid rgba(0,0,0,.08);
+}
+/* Portrait app captures stay at a readable phone width instead of filling a wide card. */
+.detail-gallery-item .gallery-image--portrait {
+  width: min(100%, 360px);
+  height: auto !important;
+  max-height: none !important;
+  margin-inline: auto;
+}
+.detail-gallery-item .gallery-image--landscape {
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
 }
 .detail-gallery-item figcaption {
   padding: 13px 3px 2px !important;
@@ -612,8 +627,8 @@ body { font-size: 17px; }
   line-height: 1.65;
 }
 @media (max-width: 760px) {
-  .detail-gallery-grid { grid-template-columns: 1fr; gap: 16px; }
-  .detail-gallery-item img { height: 680px; max-height: 155vw !important; }
+  .detail-gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .detail-gallery-item .gallery-image--portrait { width: min(100%, 360px); }
   .gallery-screen-label { font-size: 9px; }
 }
 
@@ -861,7 +876,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
   .detail-gallery { margin-top: 30px; }
   .detail-gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
   .detail-gallery-item { padding: 10px !important; }
-  .detail-gallery-item img { width: 100%; height: auto; max-height: 185vw !important; object-fit: contain !important; }
+  .detail-gallery-item img { width: 100%; height: auto !important; max-height: none !important; object-fit: contain !important; background: transparent !important; }
   .gallery-screen-label { margin-bottom: 8px; font-size: 9px; }
   .detail-gallery-item figcaption { font-size: 12px !important; }
   .related-section { padding-top: 30px; }

@@ -93,6 +93,27 @@ for (const [slug, expectedImages] of Object.entries(appGalleryExpectations)) {
   }
 }
 if (!projectTemplate.includes('detail-gallery-grid') || !projectTemplate.includes('gallery-screen-label')) problems.push('Project detail template is missing the labelled screenshot gallery.');
+for (const project of projects) {
+  for (const [index, image] of (project.gallery || []).entries()) {
+    if (!image.image || !image.alt) problems.push(`Incomplete gallery image ${index + 1} for ${project.slug}`);
+    else {
+      const galleryImagePath = path.join(root, 'public', image.image.replace(/^\//, ''));
+      if (!fs.existsSync(galleryImagePath)) problems.push(`Missing gallery image for ${project.slug}: ${image.image}`);
+    }
+    if (!['portrait', 'landscape'].includes(image.orientation)) {
+      problems.push(`Gallery image orientation must be explicit for ${project.slug}: ${image.image || '(unknown image)'}`);
+    }
+  }
+}
+if (!projectTemplate.includes('detail-gallery-grid--single') || !projectTemplate.includes('gallery-image--<%= image.orientation')) {
+  problems.push('Project galleries are missing responsive single-image/orientation handling.');
+}
+if (!css.includes('.gallery-image--portrait') || !css.includes('.gallery-image--landscape') || !css.includes('height: auto !important') || !css.includes('max-height: none !important')) {
+  problems.push('Project gallery images are not using intrinsic, aspect-ratio-preserving sizing.');
+}
+if (/\.detail-gallery-item img\s*\{[^}]*height:\s*\d+px/s.test(css)) {
+  problems.push('Project gallery CSS still contains a fixed pixel image height.');
+}
 
 if (problems.length) {
   console.error('\nPortfolio checks failed:');
@@ -107,5 +128,7 @@ if (problems.length) {
   console.log('  Modbus RTU, RS-485, Bluetooth SPP and HC-05 use inline SVG icons.');
   console.log('  Dashboard screenshots are crisp, unobstructed and fully framed.');
   console.log('  Bird Grading and Bag Weighing each include their two matching mobile app screenshots.');
+  console.log('  All project gallery assets are present and render using their natural image proportions.');
+  console.log('  Single landscape galleries span the content width; portrait app captures stay centred and readable.');
   console.log('  Responsive breakpoints cover compact phones, mobile, tablets, laptops and phone landscape.');
 }
