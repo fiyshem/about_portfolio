@@ -63,11 +63,24 @@ for (const term of ['Modbus RTU', 'RS-485', 'Bluetooth SPP', 'HC-05']) {
   if (!projectTemplate.includes(term) && term !== 'HC-05') problems.push(`Missing detail icon mapping label: ${term}`);
 }
 if (indexTemplate.includes('Operational figures concealed for privacy')) problems.push('Portfolio still contains an old blurred-dashboard privacy overlay label.');
-if (!css.includes('object-fit: contain') || !css.includes('filter: none !important')) problems.push('Project screenshots are not configured to stay fully visible and sharp.');
+if (!css.includes('object-fit: contain') || /(?:\.project-image-wrap|\.detail-image-wrap|\.detail-gallery-item)[^{]*\{[^}]*(?:filter|opacity)\s*:/.test(css)) problems.push('Project screenshots are not configured to stay fully visible and sharp.');
 
-// Desktop cover balance: protect the full left-panel composition at common laptop sizes.
-for (const token of ['@media (min-width: 981px)', 'grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr)', 'font-size: clamp(58px, 4.65vw, 76px)', '@media (min-width: 981px) and (max-height: 760px)']) {
-  if (!css.includes(token)) problems.push(`Missing desktop cover refinement: ${token}`);
+// Design-system tokens: one type scale and one spacing scale drive the layout.
+for (const token of ['--fs-label:', '--fs-small:', '--fs-body:', '--fs-lead:', '--fs-h1:', '--fs-h2:', '--s-4:', '--section-y:', '--gutter:']) {
+  if (!css.includes(token)) problems.push(`Missing type/spacing token: ${token}`);
+}
+// Accessibility: no text smaller than 10px in the stylesheet, and visible keyboard focus.
+for (const match of css.matchAll(/font(?:-size)?:[^;{}]*?(\d+(?:\.\d+)?)px/g)) {
+  if (Number(match[1]) < 10) problems.push(`Font size below 10px found: ${match[0]}`);
+}
+if (!css.includes(':focus-visible')) problems.push('Missing :focus-visible style.');
+
+// Technology logos are self-hosted (no third-party CDN at runtime).
+for (const [name, text] of [['index.ejs', indexTemplate], ['project.ejs', projectTemplate]]) {
+  if (text.includes('cdn.jsdelivr.net')) problems.push(`${name} still loads logos from a CDN.`);
+  for (const match of text.matchAll(/\/icons\/([a-z0-9]+\/[a-z0-9-]+\.svg)/g)) {
+    if (!fs.existsSync(path.join(root, 'public/icons', match[1]))) problems.push(`Missing local icon: ${match[1]}`);
+  }
 }
 
 // Responsive coverage for phone, tablet, laptop and landscape layouts.
@@ -108,7 +121,7 @@ for (const project of projects) {
 if (!projectTemplate.includes('detail-gallery-grid--single') || !projectTemplate.includes('gallery-image--<%= image.orientation')) {
   problems.push('Project galleries are missing responsive single-image/orientation handling.');
 }
-if (!css.includes('.gallery-image--portrait') || !css.includes('.gallery-image--landscape') || !css.includes('height: auto !important') || !css.includes('max-height: none !important')) {
+if (!css.includes('.gallery-image--portrait') || !css.includes('.gallery-image--landscape') || !css.includes('height: auto')) {
   problems.push('Project gallery images are not using intrinsic, aspect-ratio-preserving sizing.');
 }
 if (/\.detail-gallery-item img\s*\{[^}]*height:\s*\d+px/s.test(css)) {

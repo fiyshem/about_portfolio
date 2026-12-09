@@ -1,8 +1,8 @@
 {
   "name": "umar-faiz-portfolio",
-  "version": "1.3.2",
+  "version": "1.4.1",
   "private": true,
-  "description": "Responsive portfolio for Mohammad Umar Faiz, with corrected aspect-ratio-aware project galleries across all case-study pages.",
+  "description": "Responsive portfolio for Mohammad Umar Faiz, with a consolidated type/spacing system and self-hosted technology logos.",
   "main": "index.js",
   "scripts": {
     "start": "node server.js",

@@ -5,20 +5,51 @@
   const nav = document.querySelector('.primary-nav');
 
   if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!isOpen));
-      toggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-      nav.classList.toggle('is-open', !isOpen);
-    });
+    const setMenu = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      nav.classList.toggle('is-open', open);
+    };
 
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open navigation');
-        nav.classList.remove('is-open');
-      });
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+    // Close with Escape (and return focus to the button) or by tapping outside the header.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
     });
+    document.addEventListener('click', (event) => {
+      if (nav.classList.contains('is-open') && !event.target.closest('.site-header')) setMenu(false);
+    });
+    // Reset if the window is widened past the mobile breakpoint.
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (query) => {
+      if (query.matches) setMenu(false);
+    });
+  }
+
+  // Highlight the nav link for the section in view (home page only).
+  const sectionLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="/#"]'));
+  if ('IntersectionObserver' in window && document.getElementById('work') && sectionLinks.length) {
+    const byId = new Map(sectionLinks.map((link) => [link.getAttribute('href').slice(2), link]));
+    const targets = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        sectionLinks.forEach((link) => {
+          link.classList.remove('active');
+          link.removeAttribute('aria-current');
+        });
+        const link = byId.get(entry.target.id);
+        if (link) {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach((target) => spy.observe(target));
   }
 
   const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));

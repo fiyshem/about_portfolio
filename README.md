@@ -29,7 +29,7 @@ Suggested manual checks after starting the site: 320×640, 375×812, 430×932, 7
 
 - Windows 10/11, macOS or Linux
 - Node.js 20 or newer (npm is included with Node.js)
-- Internet access for the first `npm install` and for technology logos loaded from Devicon CDN
+- Internet access for the first `npm install` (technology logos are bundled; no CDN is needed at runtime)
 
 ## Run on Windows
 
@@ -65,7 +65,8 @@ Then open `http://localhost:3001`.
 about_portfolio/
 ├── data/projects.js          # Project copy, links, stack and screenshots
 ├── public/
-│   ├── css/style.css         # Responsive Figma-inspired design system
+│   ├── css/style.css         # Design tokens (type + spacing scale) and all layout rules
+│   ├── icons/                # Self-hosted technology logos (Devicon, MIT licence)
 │   ├── js/main.js            # Navigation, filters and icon fallbacks
 │   └── images/               # Presentation screenshots only
 ├── scripts/check.js          # Project and asset validation
@@ -113,7 +114,7 @@ In Vercel, import `fiyshem/umar-faiz-portfolio`. Keep automatic Express detectio
 
 - The four ABIS case studies describe professional work but do not include private company source code or backend configuration.
 - The five educational sites link to their public GitHub repositories and live deployments.
-- Technology logos use the Devicon CDN; the text labels remain visible if an individual logo cannot load.
+- Technology logos are self-hosted in `public/icons/` (from the Devicon set, MIT licence); text labels always remain visible.
 - This is a static portfolio and does not store visitor information or use a contact form.
 - The page layout and colour system are recreated from the supplied Figma screenshot as web components. The native Figma source components were not exported from Figma.
 
@@ -131,3 +132,36 @@ In Vercel, import `fiyshem/umar-faiz-portfolio`. Keep automatic Express detectio
 ### Project screenshot galleries (1.3.2)
 
 Project gallery images keep their intrinsic aspect ratio. Landscape website captures span the available content width, while portrait mobile-app captures stay centred at a readable maximum width.
+
+
+## Version 1.4.0 — spacing, type and performance pass
+
+**Typography and spacing**
+- `public/css/style.css` was rewritten from four stacked override layers into one clean stylesheet driven by tokens at the top of the file: a fluid type scale (`--fs-label` … `--fs-h1`) and a 4px-based spacing scale (`--s-1` … `--s-8`, `--section-y`, `--gutter`). Change a token to change the whole site.
+- No text is smaller than 12px any more (labels were 7–9px before); body copy is 16–19px with 1.7–1.8 line height and line lengths capped at roughly 60–68 characters.
+- Heading letter-spacing was loosened (it was as tight as -0.075em) and section padding now scales smoothly instead of jumping at breakpoints.
+- Muted and label colours were darkened to meet WCAG AA contrast on white, paper and graphite backgrounds.
+
+**Layout**
+- Project-card image frames now use the screenshots' own 2.1:1 ratio, so there are no grey bars, and cards in a row share the same height with their links aligned at the bottom.
+- Technology grid uses auto-fill columns; counts on the work filter and the "Production systems / Educational websites" metrics are computed from `data/projects.js`.
+- Tap targets (buttons, filters, footer and contact links, back link) are at least 44px high on touch screens.
+
+**Performance and robustness**
+- Technology logos are self-hosted in `public/icons/` (about 170KB for all 19), removing the runtime dependency on the jsDelivr CDN.
+- Google Fonts request trimmed to the weights actually used (DM Sans 400/500/700, Space Grotesk 500/700, DM Mono 400/500).
+- Static assets are cached for 30 days in production; CSS and JS carry a `?v=2` query so updates are picked up.
+- Added basic security headers and Open Graph tags.
+
+**Navigation**
+- The mobile menu closes with Escape, by tapping outside, and when the window is widened; the home page highlights the nav link for the section in view.
+
+`npm run check` was updated to validate the new tokens, local icons, minimum font size and the existing screenshot/gallery rules.
+
+
+## Version 1.4.1 — AI Engineer positioning
+
+- Headline, page titles, meta descriptions, header/footer tagline and cover now read **AI Engineer**. The Experience entry still lists the official job title (Application Developer) so it matches employment records.
+- New cover row "Built with AI assistance" and a first Technology group "AI-assisted development" with ChatGPT, Claude and DeepSeek logos (`public/icons/ai/`, from the MIT-licensed LobeHub icon set; logos remain trademarks of their owners).
+- About text now states the AI-assisted workflow and that requirements, integration, testing and troubleshooting are owned by the developer.
+- To add another tool, drop its SVG in `public/icons/ai/` and add `{ name: 'Name', icon: 'ai/file.svg' }` to the "AI-assisted development" group in `views/index.ejs`.

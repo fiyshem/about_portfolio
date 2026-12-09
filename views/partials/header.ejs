@@ -4,14 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#383838">
-  <meta name="description" content="<%= description || 'Mohammad Umar Faiz — Application Developer. IoT systems, mobile apps, operational dashboards and educational web products.' %>">
-  <title><%= title || 'Mohammad Umar Faiz — Application Developer' %></title>
+  <meta name="description" content="<%= description || 'Mohammad Umar Faiz — AI Engineer. AI-assisted IoT systems, mobile apps, operational dashboards and educational web products.' %>">
+  <title><%= title || 'Mohammad Umar Faiz — AI Engineer' %></title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mohammad Umar Faiz">
+  <meta property="og:title" content="<%= title || 'Mohammad Umar Faiz — AI Engineer' %>">
+  <meta property="og:description" content="<%= description || 'AI engineer building IoT-connected systems, mobile applications and analytics dashboards with AI-assisted development.' %>">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">
-  <script defer src="/js/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=2">
+  <script defer src="/js/main.js?v=2"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -27,9 +32,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner page-shell">
-      <a class="brand" href="/" aria-label="Umar Faiz home"><span class="brand-mark">UF</span><span class="brand-copy"><strong>MOHAMMAD UMAR FAIZ</strong><small>APPLICATION DEVELOPER</small></span></a>
+      <a class="brand" href="/" aria-label="Umar Faiz home"><span class="brand-mark">UF</span><span class="brand-copy"><strong>MOHAMMAD UMAR FAIZ</strong><small>AI ENGINEER</small></span></a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation"><a class="<%= activePage === 'home' ? 'active' : '' %>" href="/#top">Home</a><a class="<%= activePage === 'work' ? 'active' : '' %>" href="/#work">Work</a><a href="/#about">About</a><a href="/#stack">Technology</a><a href="/#contact">Contact</a></nav>
-      <a class="header-github" href="https://github.com/fiyshem" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation"><a class="<%= activePage === 'home' ? 'active' : '' %>" href="/#top" <%- activePage === 'home' ? 'aria-current="page"' : '' %>>Home</a><a class="<%= activePage === 'work' ? 'active' : '' %>" href="/#work" <%- activePage === 'work' ? 'aria-current="page"' : '' %>>Work</a><a href="/#about">About</a><a href="/#stack">Technology</a><a href="/#contact">Contact</a></nav>
+      <a class="header-github" href="https://github.com/fiyshem" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
