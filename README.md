@@ -1,20 +1,19 @@
-# Mohammad Umar Faiz — Developer Portfolio
+# Mohammad Umar Faiz — AI-Assisted Developer Portfolio
 
 A responsive Node.js + Express + EJS portfolio for Mohammad Umar Faiz. The interface follows the supplied Figma portfolio-template reference: a graphite cover panel, bright white content cards, oversized geometric sans-serif typography, clean project grids, and restrained coral, green, pink and yellow accents. The layout is tuned for narrow phones (320–390px), standard/large phones, tablet portrait and landscape, compact laptops and desktop screens.
 
-The Bird Atlas, Hatchery and Environmental Controller screenshots are **project-specific evidence images**. They are used in their matching project cards and case-study pages; they do not define the portfolio's overall theme.
+The portfolio presents four practical production systems alongside four independent educational websites: Mountains of the World Atlas, The World of Trees, Fruit Atlas and Vegetable Atlas. The World of Birds atlas is intentionally omitted. AI-assisted development is presented transparently as part of the workflow, without claiming expert-level programming proficiency across every technology.
 
 ## Included work
 
 ### Professional systems
-- Poultry Grading & Egg Analytics
+- Poultry Grading & Analytics
 - Bag Weight Monitoring
 - Hatchery Environment Monitoring
 - Environmental Controller Monitoring
 
 ### Independent educational websites
 - Mountains of the World Atlas
-- The World of Birds
 - The World of Trees
 - Fruit Atlas
 - Vegetable Atlas
@@ -82,7 +81,7 @@ about_portfolio/
 
 ## Image placement
 
-The supplied Bird Atlas homepage screenshot is used only for **The World of Birds** project. The hatchery layout screenshot is used for **Hatchery Environment Monitoring**. The dark controller dashboard screenshot is used for **Environmental Controller Monitoring**. These screenshots are also used as their matching thumbnails in the work listing.
+The Bird Atlas homepage screenshot is not included. The hatchery layout screenshot is used for **Hatchery Environment Monitoring**. The dark controller dashboard screenshot is used for **Environmental Controller Monitoring**. These screenshots are also used as their matching thumbnails in the work listing.
 
 Review the controller screenshot before public deployment. It contains example device/farm identifiers and operational readings; replace it with a redacted capture if those details should not be public.
 
@@ -113,7 +112,7 @@ In Vercel, import `fiyshem/umar-faiz-portfolio`. Keep automatic Express detectio
 ## Notes
 
 - The four ABIS case studies describe professional work but do not include private company source code or backend configuration.
-- The five educational sites link to their public GitHub repositories and live deployments.
+- The public portfolio includes four professional systems and four independent educational websites. The World of Birds atlas is excluded; the Fruit, Mountain, Tree and Vegetable atlases remain included.
 - Technology logos are self-hosted in `public/icons/` (from the Devicon set, MIT licence); text labels always remain visible.
 - This is a static portfolio and does not store visitor information or use a contact form.
 - The page layout and colour system are recreated from the supplied Figma screenshot as web components. The native Figma source components were not exported from Figma.
@@ -144,7 +143,7 @@ Project gallery images keep their intrinsic aspect ratio. Landscape website capt
 
 **Layout**
 - Project-card image frames now use the screenshots' own 2.1:1 ratio, so there are no grey bars, and cards in a row share the same height with their links aligned at the bottom.
-- Technology grid uses auto-fill columns; counts on the work filter and the "Production systems / Educational websites" metrics are computed from `data/projects.js`.
+- Technology grid uses auto-fill columns; counts on the work filter and the portfolio overview metrics are computed from `data/projects.js`.
 - Tap targets (buttons, filters, footer and contact links, back link) are at least 44px high on touch screens.
 
 **Performance and robustness**
@@ -159,9 +158,9 @@ Project gallery images keep their intrinsic aspect ratio. Landscape website capt
 `npm run check` was updated to validate the new tokens, local icons, minimum font size and the existing screenshot/gallery rules.
 
 
-## Version 1.4.1 — AI Engineer positioning
+## Version 1.4.1 — AI-Assisted Developer positioning
 
-- Headline, page titles, meta descriptions, header/footer tagline and cover now read **AI Engineer**. The Experience entry still lists the official job title (Application Developer) so it matches employment records.
-- New cover row "Built with AI assistance" and a first Technology group "AI-assisted development" with ChatGPT, Claude and DeepSeek logos (`public/icons/ai/`, from the MIT-licensed LobeHub icon set; logos remain trademarks of their owners).
+- Headline, page titles, meta descriptions, header/footer tagline and cover now read **AI-Assisted Developer**. The Experience entry still lists the official job title (Application Developer) so it matches employment records.
+- New cover row "Built with AI assistance" and a first Technology group "AI-assisted development" with ChatGPT and Claude logos (`public/icons/ai/`, from the MIT-licensed LobeHub icon set; logos remain trademarks of their owners).
 - About text now states the AI-assisted workflow and that requirements, integration, testing and troubleshooting are owned by the developer.
 - To add another tool, drop its SVG in `public/icons/ai/` and add `{ name: 'Name', icon: 'ai/file.svg' }` to the "AI-assisted development" group in `views/index.ejs`.

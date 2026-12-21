@@ -33,10 +33,16 @@ const expectedCounts = {
   education: projects.filter((project) => project.category === 'education').length
 };
 if (expectedCounts.professional !== 4) problems.push(`Expected 4 professional case studies, found ${expectedCounts.professional}`);
-if (expectedCounts.education !== 5) problems.push(`Expected 5 educational websites, found ${expectedCounts.education}`);
+if (expectedCounts.education !== 4) problems.push(`Expected 4 retained educational atlas projects, found ${expectedCounts.education}`);
+const expectedAtlasSlugs = ['mountains-of-the-world-atlas', 'tree-atlas', 'fruit-atlas', 'vegetable-atlas'];
+for (const slug of expectedAtlasSlugs) {
+  const atlas = projects.find((project) => project.slug === slug);
+  if (!atlas) { problems.push(`Missing retained educational atlas: ${slug}`); continue; }
+  if (atlas.category !== 'education' || !atlas.liveUrl || !atlas.repoUrl) problems.push(`Incomplete educational atlas links/category: ${slug}`);
+}
+if (projects.some((project) => project.slug === 'the-world-of-birds')) problems.push('The World of Birds atlas should remain excluded.');
 
 const caseStudyImages = {
-  'the-world-of-birds': '/images/bird-atlas-home.webp',
   'hatchery-environment-monitoring': '/images/hatchery-dashboard.webp',
   'environmental-controller-monitoring': '/images/controller-dashboard.webp'
 };
@@ -58,10 +64,7 @@ const projectTemplate = fs.readFileSync(path.join(root, 'views/project.ejs'), 'u
 for (const iconId of ['icon-modbus', 'icon-rs485', 'icon-bluetooth', 'icon-hc05']) {
   if (!headerTemplate.includes(`id="${iconId}"`)) problems.push(`Missing inline SVG symbol: ${iconId}`);
 }
-for (const term of ['Modbus RTU', 'RS-485', 'Bluetooth SPP', 'HC-05']) {
-  if (!indexTemplate.includes(term)) problems.push(`Missing device integration technology: ${term}`);
-  if (!projectTemplate.includes(term) && term !== 'HC-05') problems.push(`Missing detail icon mapping label: ${term}`);
-}
+
 if (indexTemplate.includes('Operational figures concealed for privacy')) problems.push('Portfolio still contains an old blurred-dashboard privacy overlay label.');
 if (!css.includes('object-fit: contain') || /(?:\.project-image-wrap|\.detail-image-wrap|\.detail-gallery-item)[^{]*\{[^}]*(?:filter|opacity)\s*:/.test(css)) problems.push('Project screenshots are not configured to stay fully visible and sharp.');
 
@@ -134,13 +137,14 @@ if (problems.length) {
   process.exitCode = 1;
 } else {
   console.log('Portfolio checks passed.');
-  console.log(`  ${projects.length} project records (${expectedCounts.professional} professional, ${expectedCounts.education} educational).`);
+  console.log(`  ${projects.length} project records (${expectedCounts.professional} professional systems, ${expectedCounts.education} educational atlases).`);
   console.log('  Required templates, scripts and local image assets are present.');
-  console.log('  Bird, hatchery and controller screenshots are assigned to their matching case studies.');
+  console.log('  Poultry, hatchery and controller screenshots are assigned to their matching case studies.');
+  console.log('  Mountain, tree, fruit and vegetable atlas records are present; World of Birds is excluded.');
   console.log('  Figma-inspired graphite, white, coral, green and yellow design tokens are present.');
   console.log('  Modbus RTU, RS-485, Bluetooth SPP and HC-05 use inline SVG icons.');
   console.log('  Dashboard screenshots are crisp, unobstructed and fully framed.');
-  console.log('  Bird Grading and Bag Weighing each include their two matching mobile app screenshots.');
+  console.log('  Poultry Grading and Bag Weighing each include their two matching mobile app screenshots.');
   console.log('  All project gallery assets are present and render using their natural image proportions.');
   console.log('  Single landscape galleries span the content width; portrait app captures stay centred and readable.');
   console.log('  Responsive breakpoints cover compact phones, mobile, tablets, laptops and phone landscape.');

@@ -27,7 +27,7 @@ app.use(express.static(path.join(__dirname, 'public'), {
 app.locals.site = {
   name: 'Mohammad Umar Faiz',
   shortName: 'Umar Faiz',
-  role: 'AI Engineer',
+  role: 'AI-Assisted Developer',
   email: 'mohammadumarfaiz777@gmail.com',
   phone: '+91 8770250178',
   github: 'https://github.com/fiyshem',
@@ -39,8 +39,8 @@ app.get('/', (req, res) => {
   const professional = projects.filter((project) => project.category === 'professional');
   const educational = projects.filter((project) => project.category === 'education');
   res.render('index', {
-    title: 'Mohammad Umar Faiz — AI Engineer',
-    description: 'AI engineer building IoT-connected systems, mobile applications, analytics dashboards and educational web products with AI-assisted development.',
+    title: 'Mohammad Umar Faiz — AI-Assisted Developer',
+    description: 'AI-assisted developer using ChatGPT and Claude to help build practical business applications, operational dashboards and connected systems.',
     projects,
     professional,
     educational,
