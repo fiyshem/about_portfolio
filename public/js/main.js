@@ -67,13 +67,19 @@
         item.setAttribute('aria-pressed', String(active));
       });
 
-      projectCards.forEach((card) => {
-        const show = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
+      const apply = () => {
+        projectCards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        if (emptyState) emptyState.hidden = visible !== 0;
+      };
 
-      if (emptyState) emptyState.hidden = visible !== 0;
+      // Cross-fade between filters where the browser supports it.
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !calm) document.startViewTransition(apply);
+      else apply();
     });
   });
 
